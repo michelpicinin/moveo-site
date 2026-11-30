@@ -759,3 +759,57 @@ section.head-contact .page-intro { max-width: 560px; }
 .consent-actions .btn-outline { background: transparent; }
 .foot-bottom { justify-content: flex-start; column-gap: 24px; }
 .foot-bottom > span { margin-right: auto; }
+
+.nowrap { white-space: nowrap; }
+.btn .nowrap { display: contents; } /* bleibt Teil des Button-Texts (kein eigenes Flex-Element) */
+
+/* ---------- Handy-Feinschliff (30.11.2026) ----------
+   Nur bis 560 px Breite; Desktop und Tablet bleiben unverändert. */
+@media (max-width: 560px) {
+  /* Kompakter Kopf: Logo + Sprache in Zeile 1, beide Buchungs-Buttons in Zeile 2, Menü in Zeile 3 */
+  .site-header .wrap { padding-top: 8px; padding-bottom: 0; column-gap: 8px; row-gap: 6px; }
+  .logo { font-size: 22px; gap: 8px; }
+  .logo .dot { width: 16px; height: 16px; }
+  .header-right { display: contents; }
+  .lang-switch { order: 1; flex-basis: auto; margin-left: auto; margin-right: -6px; gap: 0; align-items: center; }
+  .lang-switch a { padding: 9px 7px; }
+  .header-cta { order: 2; flex: 1 1 calc(50% - 4px); min-height: 42px; padding: 0 8px; font-size: 13px; }
+  nav.main-nav { order: 3; }
+  nav.main-nav a { padding-top: 9px; padding-bottom: 9px; }
+
+  /* Abschnitte etwas ruhiger getaktet */
+  section.block { padding: 52px 0; }
+  .section-head { margin-bottom: 28px; }
+  .hero { padding: 52px 0 48px; }
+  .hero p.lead { font-size: 17px; margin-bottom: 28px; }
+  .page-intro { font-size: 16px; }
+
+  /* Buttons in Abschnitten: volle Breite, gut antippbar, Text mittig */
+  section .btn { width: 100%; justify-content: center; text-align: center; min-height: 48px; }
+  .btn-row { gap: 12px; }
+
+  /* Karten mit etwas weniger Innenabstand */
+  .card { padding: 24px 22px; }
+  .card h3.lg { font-size: 20px; margin-bottom: 16px; }
+  .bullet-list { gap: 13px; }
+
+  /* Fotos im Seitenkopf etwas niedriger, damit der Titel früher erscheint */
+  section.head-treatment, section.head-yoga, section.head-career, section.head-contact { padding-top: 236px !important; }
+  section.head-treatment::before, section.head-yoga::before, section.head-career::before, section.head-contact::before { height: 276px; }
+  section.head-contact { background: linear-gradient(to bottom, var(--paper) 0, var(--paper) 190px, rgba(247,245,241,0) 360px); }
+  section.visit-bg { padding-top: 220px; }
+  section.visit-bg::before { height: 260px; }
+
+  /* Team: Porträts etwas weniger hoch */
+  .person .photo { aspect-ratio: 4 / 5; }
+
+  /* Raum-Kreise: Beschriftung lesbar */
+  .room-circles figcaption { font-size: 11px; letter-spacing: 0.1em; }
+
+  /* Antippflächen für Kontakt- und Footer-Links */
+  .info-row .value a { display: inline-block; padding: 5px 0; }
+  footer.site-footer .foot-col a { padding: 5px 0; margin: 0; }
+  footer.site-footer .foot-col a[style*="inline"] { padding: 0; }
+  .foot-bottom a { display: inline-block; padding: 8px 0; }
+  .foot-bottom { row-gap: 0; }
+}
