@@ -24,6 +24,17 @@ gtag('config', 'G-R0H4NFHPFN');
 <link rel="alternate" hreflang="de" href="https://moveo.lu/de/kurse.html">
 <link rel="alternate" hreflang="fr" href="https://moveo.lu/fr/cours.html">
 <link rel="alternate" hreflang="x-default" href="https://moveo.lu/en/classes.html">
+<style>
+.class-pick { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; max-width: 460px; margin: 18px 0 30px; }
+.class-hero h2.page-title { font-size: clamp(34px, 5vw, 54px); line-height: 1.15; letter-spacing: 0.005em; margin: 0 0 20px; }
+.class-pick[hidden] { display: none; }
+.class-pick button { font: inherit; text-align: left; cursor: pointer; padding: 14px 18px; border: 1px solid var(--sage-deep); border-radius: 2px; background: #fff; color: var(--ink); }
+.class-pick b { display: block; font-size: 19px; font-weight: 500; line-height: 1.3; }
+.class-pick small { display: block; font-size: 14px; line-height: 1.45; margin-top: 3px; }
+.class-pick button:hover { background: #DCE3D5; }
+.class-pick button[aria-pressed="true"] { background: var(--sage-deep); color: #fff; }
+.class-pick button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -48,9 +59,20 @@ gtag('config', 'G-R0H4NFHPFN');
 <section class="block hero class-hero head-yoga" style="padding-top:56px;">
   <div class="wrap">
     <p class="section-label">Kurse</p>
+    <div class="class-pick" role="group" aria-label="Kurs auswählen" hidden>
+      <button type="button" value="yoga"><b>Yoga</b><small>Di 19 Uhr<br>So 11 Uhr</small></button>
+      <button type="button" value="mobility"><b>Mobility</b><small>Do 19 Uhr<br>ab 21. Januar</small></button>
+    </div>
+    <div data-for="yoga">
     <h1 class="page-title">Yoga in Belair: Meditation &amp; Entspannung</h1>
     <p class="page-intro">Zur Ruhe kommen, durchatmen, loslassen. Wöchentliche Kurse mit Yoga, Meditation und Tiefenentspannung – für Körper und Geist durch die Wintermonate.</p>
     <div class="class-tags"><span class="tag">Geleitet von Yulia Eberg</span><span class="tag">Kurse auf Englisch</span><span class="tag">Offen für alle</span><span class="tag">Keine Vorkenntnisse nötig</span></div>
+    </div>
+    <div data-for="mobility">
+    <h2 class="page-title">Mobility Class in Belair</h2>
+    <p class="page-intro">Sich freier bewegen. Ein wöchentlicher Kurs mit aktiver, kontrollierter Bewegung für Hüfte, Wirbelsäule und Schultern. Für mehr Bewegungsumfang und weniger Steifheit.</p>
+    <div class="class-tags"><span class="tag">Neu ab 21. Januar</span><span class="tag">Erste Stunde gratis</span><span class="tag">Offen für alle</span><span class="tag">Keine Vorkenntnisse nötig</span></div>
+    </div>
     <div class="btn-row" style="margin-top:28px;">
       <a class="btn btn-primary" href="https://book.moveo.lu/de" target="_blank" rel="noopener">Kurs buchen</a>
       <a class="btn btn-outline" href="tel:+352661300324">Fragen? Rufen Sie uns an · <span class="nowrap">+352 661 300 324</span></a>
@@ -58,6 +80,7 @@ gtag('config', 'G-R0H4NFHPFN');
   </div>
 </section>
 
+<div data-for="yoga">
 <section class="block alt">
   <div class="wrap">
     <div class="grid-3">
@@ -103,6 +126,32 @@ gtag('config', 'G-R0H4NFHPFN');
     <p class="note">Kurse buchen Sie online unter <a href="https://book.moveo.lu/de" target="_blank" rel="noopener" style="color:var(--sage-deep);font-weight:500;">book.moveo.lu</a>. Yogakurse werden nicht von der CNS erstattet.</p>
   </div>
 </section>
+</div>
+
+<div data-for="mobility">
+<section class="block alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="section-label">Termine</p>
+      <h2>Wann der Kurs stattfindet</h2>
+      <p>Ein Termin pro Woche. Ein Einstieg ist jederzeit möglich.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="info-row"><div class="label">Donnerstag</div><div class="value">19:00 Uhr</div></div>
+        <div class="info-row"><div class="label">Start</div><div class="value">21. Januar 2027 · Einstieg jederzeit</div></div>
+        <div class="info-row"><div class="label">Ort</div><div class="value">MOVEO Belair · 21 Rue Astrid, L-1143 Belair</div></div>
+      </div>
+      <div class="card">
+        <h3 class="lg">Ihre erste Stunde ist gratis</h3>
+        <p>Neu bei MOVEO? Probieren Sie die Mobility Class einmal kostenlos aus.</p>
+        <a class="btn btn-primary" href="https://book.moveo.lu/de" target="_blank" rel="noopener" style="margin-top:24px;">Kurs buchen</a>
+      </div>
+    </div>
+    <p class="note">Kurse buchen Sie online unter <a href="https://book.moveo.lu/de" target="_blank" rel="noopener" style="color:var(--sage-deep);font-weight:500;">book.moveo.lu</a>.</p>
+  </div>
+</section>
+</div>
 
 <footer class="site-footer">
   <div class="wrap">
@@ -141,6 +190,20 @@ gtag('config', 'G-R0H4NFHPFN');
     <a href="datenschutz.html">Datenschutz</a>
   </div>
 </footer>
+<script>
+/* Kursauswahl Yoga / Mobility. Direktlinks: #yoga und #mobility. Ohne JavaScript sind beide Kurse sichtbar. */
+(function () {
+  var pick = document.querySelector('.class-pick'), tabs = pick.querySelectorAll('button'), parts = document.querySelectorAll('[data-for]');
+  function show(id) {
+    tabs.forEach(function (t) { t.setAttribute('aria-pressed', t.value === id); });
+    document.querySelector('.class-hero').classList.toggle('head-yoga', id === 'yoga'); /* Foto nur bei Yoga */
+    parts.forEach(function (p) { p.hidden = p.getAttribute('data-for') !== id; });
+  }
+  function fromHash() { show(location.hash === '#mobility' ? 'mobility' : 'yoga'); }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.value); history.replaceState(null, '', '#' + t.value); window.dispatchEvent(new Event('resize')); }); });
+  pick.hidden = false; window.addEventListener('hashchange', fromHash); fromHash();
+})();
+</script>
 <script src="../assets/reveal.js?v=20261118c" defer></script>
 <script src="../assets/consent.js?v=20261123b" defer></script>
 <!-- Weihnachtszeit 2026: Schnee + Gruss (zum Entfernen diese Zeile und assets/winter.js loeschen) -->
